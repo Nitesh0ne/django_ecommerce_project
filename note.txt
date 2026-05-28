@@ -1,0 +1,67 @@
+1. Create a virtual Environment
+python  -m venv .venv : It will create a virtual environment folder .venv
+
+2. Activate virtual  environment
+source .venv/bin/Activate
+
+3. Install django on virtual Environment
+pip install django
+
+4. Create project  main configuration folder where all settings of the project is installed
+python manage.py startproject config .
+
+5. Create  project app called myapp
+info: project are the collection of app
+
+python manage.py startapp myapp
+
+6. Insall  myapp application on settings.py file of the project config folder
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'myapp',
+]
+
+6. Create templates folders on  the  root project directory
+info : it contain all the templates html file of the project
+
+7. Declare TEMP_DIR variable inside the  settings.py file of the project
+BASE_DIR = Path(__file__).resolve().parent.parent
+TEMP_DIR = BASE_DIR/'templates'
+
+and 
+
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [TEMP_DIR],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+            ],
+        },
+    },
+]
+
+8. Create a super user, before creating superuser we need to migrate the database.
+
+python manage.py makemigrations 
+python manage.py migrate 
+
+python manage.py create superuser superadmin
+it will prompt for username and  password
+
+
+9.  Ecommerce site 
+Two type of user:
+1. user = user also can log in 
+2. vendor = 
+
+

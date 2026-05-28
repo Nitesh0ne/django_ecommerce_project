@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+{%extends 'base.html' %}
+{% block contentblock %}
+<div class="d-flex flex-row gap-3">
+{%if product%}
+{%for product in product%}
+
+<div class="card" style="width: 18rem;">
+  <img src="{{product.product_image.image.url}}" class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">{{product.name}}</h5>
+    <p class="card-text">{{product.description}}t.</p>
+  </div>
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item">Add to cart</li>
+    <li class="list-group-item">Add to WishList</li>
+    <li class="list-group-item"></li>
+  </ul>
+  <div class="card-body">
+    <!-- <a href="#" class="card-link">Add to Cart</a>
+    <a href="#" class="card-link">Add to WishList</a> -->
+    <a href="#" class="card-link">Details</a>
+  </div>
+  </div>
+
+{% endfor %}
+{% endif %}
+</div>
+{% endblock %}
